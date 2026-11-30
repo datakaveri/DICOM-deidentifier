@@ -48,3 +48,7 @@ pixel_anonymizer.py
 test_real_dicoms.py
 test_synthetic_burnin.py
 dicom_anonymizer_kaggle.ipynb
+
+# deface3d: downloaded detector weights and local runs
+deface3d/models/
+*_report/

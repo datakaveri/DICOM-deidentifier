@@ -7,6 +7,10 @@ De-identification pipeline for radiology DICOM files. Removes Protected Health I
 
 The output is always a valid `.dcm` file (with optional high-resolution `.png` visual preview for audits).
 
+### 3-D face removal (`deface3d/`, proof of concept)
+
+CT and MR volumes (a folder of slices, or one multi-frame file) can show the patient's face once rendered in 3-D. `deface3d/` removes it before this pipeline runs. It is a separate package with its own dependencies; see [`deface3d/README.md`](deface3d/README.md).
+
 ---
 
 ## Project Layout

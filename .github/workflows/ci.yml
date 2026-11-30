@@ -50,6 +50,23 @@ jobs:
       - name: Run tests
         run: pytest -q --cov=app --cov-report=term-missing
 
+  deface3d:
+    name: deface3d unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: deface3d/requirements-test.txt
+      # Its own environment: deface3d needs pydicom 3 / numpy 2, the 2-D
+      # pipeline's lock pins pydicom 2 / numpy 1. No torch: the tests cover
+      # volume assembly, write-back and tags, not segmentation.
+      - name: Install deface3d test dependencies
+        run: python -m pip install -r deface3d/requirements-test.txt
+      - run: python -m pytest -q deface3d/tests
+
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest

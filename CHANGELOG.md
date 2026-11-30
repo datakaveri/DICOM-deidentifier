@@ -23,6 +23,14 @@ See [`docs/releasing.md`](docs/releasing.md).
 
 ### Added
 
+- **`deface3d/` (proof of concept): face removal for 3-D CT/MR.** Takes a
+  folder of single-slice files or one multi-frame (Enhanced / Legacy
+  Converted) file, rebuilds the volume, removes the face, and writes the
+  pixels back into the same files and frames with
+  `RecognizableVisualFeatures = NO` and code 113102. A rendered-surface face
+  check must pass before anything is written. A separate package with its own
+  dependencies and CI job; not in the skald-dicom image yet. See
+  `deface3d/README.md`.
 - `SKALD_OUTPUT_LAYOUT=mirror` and `SKALD_REPORT_DIR`: the output keeps the
   input's relative paths and file names, and holds nothing else.
 - `SKALD_PRESERVE_TAGS`: tags the tag pass leaves unchanged. The meta

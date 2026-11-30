@@ -1,0 +1,13 @@
+# What the deface3d unit tests import (no torch, no TotalSegmentator: the
+# engines import it lazily). CI installs this in its own job.
+pydicom==3.0.2
+pylibjpeg==2.1.0
+pylibjpeg-libjpeg==2.5.0
+pylibjpeg-openjpeg==2.6.0
+highdicom==0.29.0
+nibabel==5.5.0
+numpy==2.5.5
+scipy==1.18.1
+scikit-image==0.26.0
+opencv-python-headless==5.1.0.95
+pytest==9.2.0
